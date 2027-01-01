@@ -1,0 +1,10 @@
+dev dependencies : npm install -D typescript tsx @types/node @types/express @types/cors 
+
+typescript configaration file : npx tsc --init 
+
+"scripts": {
+    "dev": "tsx watch src/server.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+
+  
