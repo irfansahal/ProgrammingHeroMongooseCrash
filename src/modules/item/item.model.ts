@@ -1,16 +1,17 @@
 import { model, Schema, type InferSchemaType } from "mongoose"
+import { randomBytes } from "node:crypto" 
 
 const itemSchema = new Schema({
     type : {
          type : String,
-         required : true,
-         enum : ["lost", "found"]
+         required : [true, "item type is required"],
+         enum : {values : ["lost", "found"], message : "{VALUE} is not valid"}
     },
     title : {
         type : String,
         required : true, 
         trim : true,
-        minLength : 3,
+        minLength : [3 , "title must be at least 3 characters"],
         maxLength : 100
     },
     description : {
@@ -31,6 +32,10 @@ const itemSchema = new Schema({
     },
     date : {
         type : Date,
+        validate : {
+            validator : (value : Date)=> value.getTime() <= Date.now(),
+            message :  "invalid date"
+        },
         required : true
     },
     status : {
@@ -39,7 +44,8 @@ const itemSchema = new Schema({
          default : "open"
     },
     manageKye : {
-     type : Number,
+     type : String,
+     default : ()=> randomBytes(16).toString("hex"),
      immutable : true,
      select : false, 
     }
